@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 import cl.ufro.isoft.rickmorty.client.RickAndMortyClient;
 import cl.ufro.isoft.rickmorty.dto.ApiCharacter;
 import cl.ufro.isoft.rickmorty.dto.SpeciesDominanceResponse;
-import cl.ufro.isoft.rickmorty.dto.SpeciesDominanceResponse.PersonajeMasFrecuente;
+import cl.ufro.isoft.rickmorty.dto.SpeciesDominanceResponse.MostFrequentCharacter;
 
 @Service
 public class SpeciesDominanceService {
@@ -55,7 +55,7 @@ public class SpeciesDominanceService {
 		SpeciesDominanceResponse response = new SpeciesDominanceResponse(
 				mostFrequent.species(),
 				characters.size(),
-				new PersonajeMasFrecuente(
+				new MostFrequentCharacter(
 						mostFrequent.id(),
 						mostFrequent.name(),
 						mostFrequent.episode().size()));

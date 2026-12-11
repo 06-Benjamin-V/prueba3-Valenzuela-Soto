@@ -3,13 +3,13 @@ package cl.ufro.isoft.rickmorty.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public record SpeciesDominanceResponse(
-		String especie,
-		@JsonProperty("total_personajes") int totalPersonajes,
-		@JsonProperty("personaje_mas_frecuente") PersonajeMasFrecuente personajeMasFrecuente) {
+		@JsonProperty("especie") String species,
+		@JsonProperty("total_personajes") int totalCharacters,
+		@JsonProperty("personaje_mas_frecuente") MostFrequentCharacter mostFrequentCharacter) {
 
-	public record PersonajeMasFrecuente(
-			int id,
-			String nombre,
-			int episodios) {
+	public record MostFrequentCharacter(
+			@JsonProperty("id") int id,
+			@JsonProperty("nombre") String name,
+			@JsonProperty("episodios") int episodes) {
 	}
 }

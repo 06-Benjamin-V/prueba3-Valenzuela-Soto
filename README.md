@@ -25,5 +25,5 @@ Complete esta tabla antes de comenzar:
 
 | Integrante | Usuario GitHub | Desafíos |
 |------------|----------------|----------|
-|            |                | 1 y 3    |
-|            |                | 2 y 4    |
+| Benjamín Valenzuela | 06-Benjamin-V | 1 y 3    |
+| Erick Soto | Subsystem2418 | 2 y 4    |

@@ -56,6 +56,10 @@ public class RickMortyClient {
         }
     }
 
+    public Map<String, Object> location(int id) {
+        return get("/location/" + id, OBJECT);
+    }
+
     public List<Map<String, Object>> characters(List<Integer> ids) {
         var unique = ids.stream().distinct().toList();
         var result = new ArrayList<Map<String, Object>>();

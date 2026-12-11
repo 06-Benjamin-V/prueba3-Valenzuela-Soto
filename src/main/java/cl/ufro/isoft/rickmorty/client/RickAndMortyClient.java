@@ -9,6 +9,8 @@ import org.springframework.web.client.RestClient;
 
 import cl.ufro.isoft.rickmorty.dto.ApiCharacter;
 import cl.ufro.isoft.rickmorty.dto.ApiCharacterPage;
+import cl.ufro.isoft.rickmorty.dto.ApiEpisode;
+import cl.ufro.isoft.rickmorty.dto.ApiEpisodePage;
 
 @Component
 public class RickAndMortyClient {
@@ -31,6 +33,16 @@ public class RickAndMortyClient {
 			return List.of();
 		}
 		return characters;
+	}
+
+	public List<ApiEpisode> getEpisodesBySeason(String seasonCode) {
+		return restClient.get()
+				.uri(uriBuilder -> uriBuilder.path("/episode/")
+						.queryParam("episode", seasonCode)
+						.build())
+				.retrieve()
+				.body(ApiEpisodePage.class)
+				.results();
 	}
 
 	private ApiCharacterPage getCharacterPage(String species, int pageNumber) {
